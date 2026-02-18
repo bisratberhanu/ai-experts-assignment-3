@@ -13,7 +13,7 @@ class Client:
         self.session = requests.Session()
 
     def refresh_oauth2(self) -> None:
-        self.oauth2_token = OAuth2Token(access_token="fresh-token", expires_at=10**10)
+        self.oauth2_token = OAuth2Token(access_token="fresh-token", expires_at=10**10) # expires_at would be changed into a more sensible number in real production
 
     def request(
         self,
@@ -27,9 +27,7 @@ class Client:
             headers = {}
 
         if api:
-            if not self.oauth2_token or (
-                isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired
-            ):
+            if not isinstance(self.oauth2_token, OAuth2Token) or self.oauth2_token.expired:
                 self.refresh_oauth2()
 
             if isinstance(self.oauth2_token, OAuth2Token):
